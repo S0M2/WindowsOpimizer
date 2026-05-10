@@ -30,14 +30,14 @@ function Write-OK {
 Clear-Host
 Write-Host @"
 
-▄   ▄  █          ▗▖                     ▗▄▖             █         █            
-█   █  ▀          ▐▌                     █▀█       ▐▌    ▀         ▀            
-▜▖█▗▛ ██  ▐▙██▖ ▟█▟▌ ▟█▙ █   █▗▟██▖     ▐▌ ▐▌▐▙█▙ ▐███  ██  ▐█▙█▖ ██  ▐███▌ ▟█▙ 
+▄   ▄  █          ▗▖                     ▗▄▖             █         █
+█   █  ▀          ▐▌                     █▀█       ▐▌    ▀         ▀
+▜▖█▗▛ ██  ▐▙██▖ ▟█▟▌ ▟█▙ █   █▗▟██▖     ▐▌ ▐▌▐▙█▙ ▐███  ██  ▐█▙█▖ ██  ▐███▌ ▟█▙
 ▐▌█▐▌  █  ▐▛ ▐▌▐▛ ▜▌▐▛ ▜▌▜ █ ▛▐▙▄▖▘     ▐▌ ▐▌▐▛ ▜▌ ▐▌    █  ▐▌█▐▌  █    ▗▛ ▐▙▄▟▌
 ▐█▀█▌  █  ▐▌ ▐▌▐▌ ▐▌▐▌ ▐▌▐▙█▟▌ ▀▀█▖     ▐▌ ▐▌▐▌ ▐▌ ▐▌    █  ▐▌█▐▌  █   ▗▛  ▐▛▀▀▘
 ▐█ █▌▗▄█▄▖▐▌ ▐▌▝█▄█▌▝█▄█▘▝█ █▘▐▄▄▟▌      █▄█ ▐█▄█▘ ▐▙▄ ▗▄█▄▖▐▌█▐▌▗▄█▄▖▗█▄▄▖▝█▄▄▌
-▝▀ ▀▘▝▀▀▀▘▝▘ ▝▘ ▝▀▝▘ ▝▀▘  ▀ ▀  ▀▀▀       ▝▀▘ ▐▌▀▘   ▀▀ ▝▀▀▀▘▝▘▀▝▘▝▀▀▀▘▝▀▀▀▘ ▝▀▀ 
-                                             ▐▌                                 
+▝▀ ▀▘▝▀▀▀▘▝▘ ▝▘ ▝▀▝▘ ▝▀▘  ▀ ▀  ▀▀▀       ▝▀▘ ▐▌▀▘   ▀▀ ▝▀▀▀▘▝▘▀▝▘▝▀▀▀▘▝▀▀▀▘ ▝▀▀
+                                             ▐▌
                 Optimisation PC — Windows 10 / 11         v2.1
 "@ -ForegroundColor Cyan
 
@@ -46,7 +46,7 @@ Start-Sleep -Seconds 1
 # ==============================================================================
 # 1. PRIVACY — Télémétrie et tracking
 # ==============================================================================
-Write-Section "1/7 · PRIVACY — Désactivation du tracking et de la télémétrie"
+Write-Section "1/8 · PRIVACY — Désactivation du tracking et de la télémétrie"
 
 Write-Step "Désactivation de la télémétrie Windows..."
 $telePath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection"
@@ -83,7 +83,7 @@ Write-OK "Vie privée : OK"
 # ==============================================================================
 # 2. SERVICES — Arrêt et désactivation des services inutiles
 # ==============================================================================
-Write-Section "2/7 · SERVICES — Désactivation des services non essentiels"
+Write-Section "2/8 · SERVICES — Désactivation des services non essentiels"
 
 $ServicesToDisable = @(
     @{ Name = "DiagTrack";            Label = "Télémétrie connectée (DiagTrack)" },
@@ -114,14 +114,14 @@ Write-OK "Services : OK"
 # ==============================================================================
 # 3. PERFORMANCE — Plan d'alimentation & CPU (PC Fixe = Haute Performance)
 # ==============================================================================
-Write-Section "3/7 · PERFORMANCE — Plan d'alimentation et CPU"
+Write-Section "3/8 · PERFORMANCE — Plan d'alimentation et CPU"
 
 Write-Step "Activation du plan Haute Performance..."
 powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 
 Write-Step "Tentative d'activation du plan Performances Ultimes (Windows 10/11)..."
 powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2>$null
-$ultimatePlan = powercfg -list | Select-String "Performances ultimes" 
+$ultimatePlan = powercfg -list | Select-String "Performances ultimes"
 if ($ultimatePlan) {
     $guid = ($ultimatePlan -split "\s+")[3]
     powercfg -setactive $guid
@@ -148,7 +148,7 @@ Write-OK "Alimentation et CPU : OK"
 # ==============================================================================
 # 4. UI — Interface et animations
 # ==============================================================================
-Write-Section "4/7 · UI — Nettoyage de l'interface et accélération visuelle"
+Write-Section "4/8 · UI — Nettoyage de l'interface et accélération visuelle"
 
 Write-Step "Désactivation de Bing dans la recherche du menu Démarrer..."
 $explorerPolicies = "HKCU:\Software\Policies\Microsoft\Windows\Explorer"
@@ -184,7 +184,7 @@ Write-OK "Interface : OK"
 # ==============================================================================
 # 5. RÉSEAU — Optimisation pour PC Fixe (Ethernet)
 # ==============================================================================
-Write-Section "5/7 · RÉSEAU — Optimisation Ethernet / Latence"
+Write-Section "5/8 · RÉSEAU — Optimisation Ethernet / Latence"
 
 Write-Step "Désactivation de la limite de bande passante réservée à Windows (20% libérés)..."
 $qosPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Psched"
@@ -210,7 +210,7 @@ Write-OK "Réseau : OK"
 # ==============================================================================
 # 6. BLOATWARE — Suppression des applications inutiles
 # ==============================================================================
-Write-Section "6/7 · BLOATWARE — Suppression des applications préinstallées"
+Write-Section "6/8 · BLOATWARE — Suppression des applications préinstallées"
 
 $AppsToRemove = @(
     # Médias
@@ -221,6 +221,12 @@ $AppsToRemove = @(
     "*Microsoft.SkypeApp*",
     "*Microsoft.YourPhone*",
     "*Microsoft.People*",
+    # Xbox (si tu ne joues pas via Xbox)
+    "*Microsoft.XboxApp*",
+    "*Microsoft.XboxGameOverlay*",
+    "*Microsoft.XboxGamingOverlay*",
+    "*Microsoft.XboxIdentityProvider*",
+    "*Microsoft.XboxSpeechToTextOverlay*",
     # Microsoft inutiles
     "*Microsoft.GetHelp*",
     "*Microsoft.Getstarted*",
@@ -236,6 +242,7 @@ $AppsToRemove = @(
     "*Microsoft.BingFinance*",
     "*Microsoft.BingSports*",
     # Tiers préinstallés
+    "*SpotifyAB.SpotifyMusic*",
     "*Disney.37853D22215B2*",
     "*king.com*",
     "*Duolingo*",
@@ -260,7 +267,7 @@ foreach ($AppName in $AppsToRemove) {
         Write-Step "Suppression : $($pkg.Name)"
         Remove-AppxPackage -Package $pkg.PackageFullName -AllUsers -ErrorAction SilentlyContinue
         # Empêche la réinstallation automatique
-        Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -like $AppName } | 
+        Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -like $AppName } |
             Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
         $removed++
     } else {
@@ -273,7 +280,7 @@ Write-OK "$removed application(s) supprimée(s). ($notFound déjà absentes)"
 # ==============================================================================
 # 7. REGISTRE & SYSTÈME — Tweaks finaux
 # ==============================================================================
-Write-Section "7/7 · SYSTÈME — Tweaks registre et paramètres avancés"
+Write-Section "7/8 · SYSTÈME — Tweaks registre et paramètres avancés"
 
 Write-Step "Désactivation de Windows Defender SmartScreen (pour utilisateurs avancés)..."
 # ATTENTION : à réactiver si vous n'êtes pas à l'aise avec la sécurité en ligne
@@ -309,6 +316,31 @@ Remove-Item -Path "C:\Windows\Temp\*" -Recurse -Force -ErrorAction SilentlyConti
 Write-OK "Temp nettoyé"
 
 # ==============================================================================
+# 8. WSL — Windows Subsystem for Linux
+# ==============================================================================
+Write-Section "8/8 · WSL — Activation du sous-système Linux"
+
+Write-Step "Activation de la fonctionnalité WSL..."
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart | Out-Null
+
+Write-Step "Activation de la plateforme de machine virtuelle (requis pour WSL 2)..."
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart | Out-Null
+
+Write-Step "Définition de WSL 2 comme version par défaut..."
+wsl --set-default-version 2 2>$null
+
+Write-Step "Mise à jour du kernel WSL (si déjà installé)..."
+wsl --update 2>$null
+
+Write-Host ""
+Write-Host "  [!] WSL activé. Étapes suivantes après redémarrage :" -ForegroundColor DarkYellow
+Write-Host "      1. Ouvrir le Microsoft Store" -ForegroundColor White
+Write-Host "      2. Chercher et installer une distro : Ubuntu, Debian, Kali..." -ForegroundColor White
+Write-Host "      3. Ou en ligne de commande : wsl --install -d Ubuntu" -ForegroundColor White
+
+Write-OK "WSL 2 : OK (redémarrage requis pour finaliser)"
+
+# ==============================================================================
 # RÉSUMÉ FINAL
 # ==============================================================================
 Write-Host ""
@@ -324,6 +356,7 @@ Write-Host "  ✔ Interface accélérée (animations OFF)" -ForegroundColor Gree
 Write-Host "  ✔ Réseau Ethernet optimisé" -ForegroundColor Green
 Write-Host "  ✔ Bloatware supprimé ($removed apps)" -ForegroundColor Green
 Write-Host "  ✔ Mode Jeu activé, GameDVR désactivé" -ForegroundColor Green
+Write-Host "  ✔ WSL 2 activé (Linux prêt après redémarrage)" -ForegroundColor Green
 Write-Host ""
 Write-Host "  ⚠  Un REDÉMARRAGE est nécessaire pour appliquer tous les changements." -ForegroundColor Yellow
 Write-Host ""
